@@ -1,7 +1,9 @@
 # this is the "app/recipes.py" file
 
 # 1. IMPORTS AT THE TOP
+from concurrent.futures import ThreadPoolExecutor
 from difflib import get_close_matches
+from functools import lru_cache
 
 import requests
 
@@ -26,7 +28,7 @@ def fetch_meals(endpoint, params):
     response = requests.get(request_url, params=params, timeout=30)
     return response.json()["meals"] or []
 
-
+@lru_cache  # saves the result after the first call, so we only download the list once
 def fetch_ingredient_names():
     """Returns every ingredient name the API knows, like ["Chicken", "Garlic", ...]."""
     ingredients = fetch_meals("list", {"i": "list"})
@@ -54,11 +56,23 @@ def find_variants(ingredient, names):
     return [n for n in names if n.lower().startswith(ingredient.lower())]
 
 
+@lru_cache  # saves each ingredient's results, so repeat searches are instant
+def fetch_meals_for(ingredient_name):
+    """Returns every meal that uses one exact API ingredient name, like "Chicken Breast"."""
+    return fetch_meals("filter", {"i": ingredient_name.replace(" ", "_")})
+
+
 def fetch_meals_with(ingredient, names):
     """Returns every meal that uses an ingredient or one of its variants (name, photo and id only)."""
+    variants = find_variants(ingredient, names)
+
+    # fetch all of the variants at the same time, instead of one after another
+    with ThreadPoolExecutor() as executor:
+        results = list(executor.map(fetch_meals_for, variants))
+
     meals = {}
-    for variant in find_variants(ingredient, names):
-        for meal in fetch_meals("filter", {"i": variant.replace(" ", "_")}):
+    for variant_meals in results:
+        for meal in variant_meals:
             meals[meal["idMeal"]] = meal  # using the id as the key removes duplicates
     return list(meals.values())
 
