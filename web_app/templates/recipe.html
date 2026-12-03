@@ -1,0 +1,62 @@
+{% extends "bootstrap_5_layout.html" %}
+{% set active_page = "recipe" %}
+
+{% block title %}{{ meal.strMeal }} | FridgeChef{% endblock %}
+
+{% block content %}
+
+<section class="fc-hero text-white p-4 p-md-5 mb-4 shadow">
+    <div class="row align-items-center g-4">
+        <div class="col-md-5">
+            <img src="{{ meal.strMealThumb }}" class="img-fluid rounded-4 shadow-lg" alt="{{ meal.strMeal }}">
+        </div>
+        <div class="col-md-7">
+            <span class="badge rounded-pill text-bg-warning">{{ meal.strArea or "Other" }}</span>
+            <span class="badge rounded-pill text-bg-light">{{ meal.strCategory }}</span>
+            <h1 class="display-5 fw-bold mt-3 mb-3">{{ meal.strMeal }}</h1>
+            <p class="text-white-50 fs-5 mb-4">{{ meal.ingredients | length }} ingredients &middot; {{ meal.steps | length }} steps</p>
+
+            <div class="d-flex flex-wrap gap-2">
+                {% if meal.strYoutube %}
+                    <a href="{{ meal.strYoutube }}" target="_blank" class="btn btn-danger btn-lg rounded-pill px-4">
+                        <i class="bi bi-youtube me-2"></i>Watch the Video
+                    </a>
+                {% endif %}
+                <a href="/recipes/random" class="btn btn-outline-light btn-lg rounded-pill px-4">
+                    <i class="bi bi-shuffle me-2"></i>Surprise Me
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="card shadow-sm border-0 rounded-4 h-100">
+            <div class="card-body p-4">
+                <h2 class="h4 fw-bold mb-3">🛒 Ingredients</h2>
+                <ul class="list-unstyled mb-0">
+                    {% for ingredient in meal.ingredients %}
+                        <li class="py-2 border-bottom"><i class="bi bi-check-circle-fill text-success me-2"></i>{{ ingredient }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-8">
+        <div class="card shadow-sm border-0 rounded-4 h-100">
+            <div class="card-body p-4">
+                <h2 class="h4 fw-bold mb-3">👩‍🍳 Instructions</h2>
+                {% for step in meal.steps %}
+                    <div class="d-flex gap-3 mb-3">
+                        <span class="fc-step">{{ loop.index }}</span>
+                        <p class="mb-0 pt-1">{{ step }}</p>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
