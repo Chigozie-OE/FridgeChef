@@ -4,3 +4,7 @@ requests
 
 # testing:
 pytest
+
+# web app:
+flask
+python-dotenv
