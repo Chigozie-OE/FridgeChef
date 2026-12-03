@@ -42,6 +42,57 @@
     </div>
 </section>
 
+<!-- TONIGHT'S PICK + POPULAR INGREDIENTS -->
+<div class="row g-4 mb-5">
+    {% if meal %}
+    <div class="col-lg-7">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="h4 fw-bold mb-0">🍽️ Tonight's Pick</h2>
+            <a href="/" class="btn btn-sm btn-outline-secondary rounded-pill"><i class="bi bi-shuffle me-1"></i>Shuffle</a>
+        </div>
+        <div class="card fc-pick shadow-sm border-0 rounded-4 overflow-hidden">
+            <div class="row g-0 h-100">
+                <div class="col-md-6">
+                    <img src="{{ meal.strMealThumb }}" class="w-100" alt="{{ meal.strMeal }}">
+                </div>
+                <div class="col-md-6">
+                    <div class="card-body p-4 d-flex flex-column h-100">
+                        <div class="mb-2">
+                            <span class="badge rounded-pill text-bg-warning">{{ meal.strArea or "Other" }}</span>
+                            <span class="badge rounded-pill text-bg-light">{{ meal.strCategory }}</span>
+                        </div>
+                        <h3 class="h4 fw-bold">{{ meal.strMeal }}</h3>
+                        <p class="text-body-secondary">{{ meal.ingredients | length }} ingredients &middot; {{ meal.steps | length }} steps</p>
+                        <p class="small text-body-secondary mb-4">You'll need: {{ meal.ingredients[:4] | join(", ") }}{% if meal.ingredients | length > 4 %} and more{% endif %}.</p>
+                        <a href="/recipes/{{ meal.idMeal }}" class="btn fc-btn rounded-pill mt-auto">View Recipe <i class="bi bi-arrow-right ms-1"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="{% if meal %}col-lg-5{% else %}col-12{% endif %}">
+        <h2 class="h4 fw-bold mb-3">🛒 Popular Ingredients</h2>
+        {% set popular = [
+            ('🍗', 'Chicken'), ('🥩', 'Beef'), ('🐟', 'Salmon'), ('🥚', 'Eggs'),
+            ('🍝', 'Pasta'), ('🍚', 'Rice'), ('🥔', 'Potatoes'), ('🍅', 'Tomatoes'), ('🧀', 'Cheese'),
+        ] -%}
+        <div class="row g-3">
+            {% for emoji, name in popular %}
+                <div class="col-4">
+                    <a href="/recipes/results?ingredients={{ name }}" class="card fc-tile shadow-sm border-0 rounded-4 text-center text-decoration-none py-3">
+                        <div class="fs-2">{{ emoji }}</div>
+                        <div class="fw-semibold text-body small">{{ name }}</div>
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<!-- WHY FRIDGECHEF -->
+<h2 class="h4 fw-bold mb-3">✨ Why FridgeChef?</h2>
 <!-- FEATURES -->
 <div class="row g-4 mb-4">
     <div class="col-md-4">
