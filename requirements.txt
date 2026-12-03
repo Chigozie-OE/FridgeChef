@@ -1,0 +1,6 @@
+
+# recipe data:
+requests
+
+# testing:
+pytest
