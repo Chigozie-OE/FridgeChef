@@ -8,3 +8,6 @@ pytest
 # web app:
 flask
 python-dotenv
+
+# production server:
+gunicorn
