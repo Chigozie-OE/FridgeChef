@@ -4,8 +4,6 @@ Type in the ingredients you already have, and FridgeChef shows you real meals yo
 
 By Chigozie Oge-Evans and Aryana Furbush-Brewer.
 
-![Tests](https://github.com/Chigozie-OE/fridgechef/actions/workflows/python-app.yml/badge.svg)
-
 ## Live Demo
 
 https://fridgechef-iozc.onrender.com
