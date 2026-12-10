@@ -12,7 +12,7 @@ import requests
 # TheMealDB free API. "1" is their public test key, so no sign-up is needed
 BASE_URL = "https://www.themealdb.com/api/json/v1/1"
 
-# some recipies list a country instead of a cuisine, like "France" instead of "French"
+# some recipes list a country instead of a cuisine, like "France" instead of "French"
 CUISINE_FIXES = {
     "France": "French",
     "India": "Indian",
@@ -114,7 +114,7 @@ def rank_meals(meal_lists):
 
 
 def clean_cuisine(area):
-    """Fixes a recipe's cuisine name, like "France" -> "French. Recipes with no cusine become "Other"."""
+    """Fixes a recipe's cuisine name, like "France" -> "French". Recipes with no cuisine become "Other"."""
     if not area:
         return "Other"
     return CUISINE_FIXES.get(area, area)

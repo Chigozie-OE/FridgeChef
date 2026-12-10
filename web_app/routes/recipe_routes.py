@@ -2,7 +2,7 @@
 
 from flask import Blueprint, request, render_template, redirect, flash
 
-from app.recipes import (fetch_ingredient_names, to_api_name, fetch_meals_with, rank_meals,
+from app.recipes import (clean_cuisine, fetch_ingredient_names, to_api_name, fetch_meals_with, rank_meals,
                          fetch_recipe, fetch_random_recipe)
 
 recipe_routes = Blueprint("recipe_routes", __name__)
@@ -36,11 +36,21 @@ def recipe_results():
 
         meals = rank_meals([fetch_meals_with(i, names) for i in found])
 
+        # CUISINE FILTER
+        for meal in meals:
+            meal["cuisine"] = clean_cuisine(meal.get("strArea"))
+        cuisines = sorted(list(set([meal["cuisine"] for meal in meals])))
+        cuisine = request_data.get("cuisine")
+        if cuisine:
+            meals = [meal for meal in meals if meal["cuisine"] == cuisine]
+
         return render_template("recipe_results.html",
             fridge=fridge,
             found=found,
             skipped=skipped,
-            meals=meals[:30]
+            meals=meals[:30],
+            cuisines=cuisines,
+            cuisine=cuisine
         )
     except Exception as err:
         print('OOPS', err)
