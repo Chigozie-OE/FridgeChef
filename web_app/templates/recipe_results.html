@@ -22,6 +22,17 @@
     </div>
 </section>
 
+<form action="/recipes/results" method="GET" class="d-flex align-items-center gap-2 mb-4">
+    <input type="hidden" name="ingredients" value="{{ fridge }}">
+    <label for="cuisine" class="fw-semibold text-nowrap"><i class="bi bi-globe-americas me-1"></i>Cuisine:</label>
+    <select id="cuisine" name="cuisine" class="form-select rounded-pill w-auto shadow-sm" onchange="this.form.submit()">
+        <option value="">All Cuisines</option>
+        {% for c in cuisines %}
+        <option value="{{ c }}" {% if c == cuisine %}selected{% endif %}>{{ c }}</option>
+        {% endfor %}
+    </select>
+</form>
+
 {% if skipped %}
     <div class="alert alert-warning rounded-4 border-0 shadow-sm"><i class="bi bi-exclamation-circle me-1"></i>We couldn't find these, so we skipped them: {{ skipped | join(", ") }}</div>
 {% endif %}
@@ -54,6 +65,7 @@
                 <img src="{{ meal.strMealThumb }}" class="card-img-top" alt="{{ meal.strMeal }}">
                 <div class="card-body">
                     <div class="fw-bold text-body mb-2">{{ meal.strMeal }}</div>
+                    <span class="badge bg-dark">{{ meal.cuisine }}</span>                  
                     <span class="badge bg-success">uses {{ meal.matches }} of {{ found | length }}</span>
                 </div>
             </a>

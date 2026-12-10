@@ -1,7 +1,7 @@
 # this is the "test/recipes_test.py" file
 
 from app.recipes import (to_api_name, find_variants, rank_meals, clean_recipe,
-                         fetch_ingredient_names, fetch_meals_with, fetch_recipe)
+                         clean_cuisine, fetch_ingredient_names, fetch_meals_with, fetch_recipe)
 
 from conftest import SAMPLE_NAMES, CHICKEN_MEALS, GARLIC_MEALS, SAMPLE_MEAL
 
@@ -36,6 +36,14 @@ def test_recipe_cleaning():
     meal = clean_recipe(dict(SAMPLE_MEAL))
     assert meal["ingredients"] == ["1 whole Chicken", "225g Chorizo", "Parsley"]  # blank fields skipped
     assert meal["steps"] == ["Brown the chicken.", "Add the rice and cook."]  # "Step 1" lines skipped
+
+
+def test_clean_cuisine():
+    assert clean_cuisine("France") == "French"
+    assert clean_cuisine("Japan") == "Japanese"
+    assert clean_cuisine("Italian") == "Italian"
+    assert clean_cuisine("") == "Other"
+    assert clean_cuisine(None) == "Other"
 
 
 def test_data_fetching():
