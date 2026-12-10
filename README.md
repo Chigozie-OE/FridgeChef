@@ -14,6 +14,7 @@ https://fridgechef-iozc.onrender.com
   + Forgiving search: small typos ("chiken"), partial names ("basmati") and ingredient variants ("chicken" also finds "Chicken Breast" and "Chicken Thighs").
   + Closest matches: results are grouped by how many of your ingredients each recipe uses, best matches first.
   + "Tonight's Pick" random recipe and one-click popular ingredients on the home page.
+  + Filter your results by cuisine.
   + Full recipe pages with a photo, ingredients, step-by-step instructions and a video link.
   + A random recipe button.
   + Fast searches: API results are cached, and ingredient variants are fetched in parallel.
